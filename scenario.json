@@ -1,0 +1,58 @@
+{
+  "scenario_id": "agent-timeout-escalation.demo.v1",
+  "title": "Agent timeout and escalation - stuck task recovery",
+  "description": "Agent processes a task with timeout and escalation. If the agent gets stuck or the human doesn't respond, AXME escalates automatically.",
+
+  "agents": [
+    {
+      "role": "task_agent",
+      "address": "timeout-agent-demo",
+      "display_name": "Task Agent",
+      "delivery_mode": "stream",
+      "create_if_missing": true
+    }
+  ],
+
+  "humans": [
+    {
+      "role": "oncall_engineer",
+      "display_name": "On-Call Engineer"
+    }
+  ],
+
+  "workflow": {
+    "steps": [
+      {
+        "step_id": "process_task",
+        "tool_id": "tool.agent.task.v1",
+        "assigned_to": "task_agent",
+        "step_deadline_seconds": 60
+      },
+      {
+        "step_id": "oncall_review",
+        "tool_id": "tool.approval.human_signoff",
+        "assigned_to": "oncall_engineer",
+        "requires_approval": true,
+        "step_deadline_seconds": 1800,
+        "remind_after_seconds": 180,
+        "human_task": {
+          "title": "Agent needs help - external API unresponsive",
+          "description": "Agent detected an issue it cannot resolve. Review and take action."
+        }
+      }
+    ]
+  },
+
+  "intent": {
+    "type": "intent.ops.stuck_task.v1",
+    "payload": {
+      "task_id": "OPS-2026-0712",
+      "operation": "sync_inventory",
+      "target_api": "https://api.vendor.com/v2/inventory",
+      "error": "connection_timeout",
+      "retry_count": 3,
+      "first_failure_at": "2026-03-26T07:15:00Z"
+    },
+    "max_delivery_attempts": 3
+  }
+}
