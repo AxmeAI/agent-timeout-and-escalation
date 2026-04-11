@@ -5,7 +5,7 @@ Your agent called a tool 30 minutes ago and never got a response. AXME adds time
 AI agents get stuck. External APIs go down. Long-running tasks hang. Without timeout and escalation, your agent waits forever - burning compute and blocking the pipeline. AXME adds configurable timeouts with automatic escalation chains.
 
 > **Alpha** - Built with [AXME](https://github.com/AxmeAI/axme) (AXP Intent Protocol).
-> [cloud.axme.ai](https://cloud.axme.ai) - [hello@axme.ai](mailto:hello@axme.ai)
+> [cloud.axme.ai](https://cloud.axme.ai) - [contact@axme.ai](mailto:contact@axme.ai)
 
 ---
 
